@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Amyrah</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Segoe UI;
+background:linear-gradient(-45deg,#ff6a88,#ff99ac,#6a85ff,#a777e3);
+background-size:400% 400%;
+animation:bgMove 10s infinite alternate;
+overflow:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+max-width:320px;
+}
+
+h1{
+font-size:34px;
+margin-bottom:10px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white }
+to{ text-shadow:0 0 30px pink }
+}
+
+#message{
+font-size:18px;
+min-height:60px;
+}
+
+button{
+margin-top:20px;
+padding:10px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4b7a;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:absolute;
+color:white;
+font-size:18px;
+animation:float 6s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Happy Birthday Amyrah</h1>
+
+<div id="message"></div>
+
+<button onclick="start()">Open Message</button>
+
+</div>
+
+<script>
+
+const text="Even though we haven't met for a long time, you are still someone very special to me. I hope today brings you happiness, smiles, and beautiful moments.";
+
+let i=0;
+
+function start(){
+
+document.getElementById("message").innerHTML="";
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(type,40);
+
+}
+
+}
+
+type();
+
+}
+
+function heart(){
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(h);
+
+setTimeout(function(){
+
+h.remove();
+
+},6000);
+
+}
+
+setInterval(heart,300);
+
+</script>
+
+</body>
+</html>
